@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Loader } from '../../components/loader/loader.jsx';
 
 export const Catalog = () => {
@@ -47,6 +48,7 @@ export const Catalog = () => {
 						<img src={imageUrl} alt={title} />
 						<h2>{title}</h2>
 						<p>{price} ₽</p>
+						<Link to={`/products/${id}`}>Открыть</Link>
 					</article>
 				))}
 			</div>

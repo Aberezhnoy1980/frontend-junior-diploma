@@ -26,6 +26,13 @@ body {
 	font-size: 28px;
 }
 
+.header a,
+.product-card a,
+.product a,
+.message a {
+	color: inherit;
+}
+
 .catalog {
 	padding: 24px 32px 40px;
 }
@@ -56,7 +63,24 @@ body {
 }
 
 .product-card p {
-	margin: 0;
+	margin: 0 0 12px;
+}
+
+.product {
+	display: flex;
+	gap: 24px;
+	padding: 24px 32px 40px;
+}
+
+.product img {
+	width: 320px;
+	height: 240px;
+	object-fit: cover;
+	background: #f4f1ea;
+}
+
+.product h2 {
+	margin-top: 0;
 }
 
 .loader,

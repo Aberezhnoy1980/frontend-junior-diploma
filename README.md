@@ -2,7 +2,7 @@
 
 Дипломный проект курса «Джуниор Frontend-разработчик». SPA интернет-магазина: React и Express, данные в MongoDB.
 
-Сейчас работает первый сценарий: каталог товаров загружается с `GET /api/products`.
+Сейчас работают каталог и карточка товара: список загружается с `GET /api/products`, один товар — с `GET /api/products/:id`.
 
 ## Стек
 
@@ -21,7 +21,7 @@
 docker compose up --build
 ```
 
-Откройте в браузере [http://localhost:3001](http://localhost:3001). Каталог и API доступны по одному адресу.
+Откройте в браузере [http://localhost:3001](http://localhost:3001). Каталог, карточка товара и API доступны по одному адресу. Прямой переход на `/products/:id` тоже открывает карточку.
 
 Остановка:
 
@@ -79,6 +79,8 @@ cd backend && npm run lint
 cd frontend && npm run lint && npm run build
 ```
 
-## API первой итерации
+## API
 
 `GET /api/products` возвращает `{ "error": null, "data": [ { "id", "title", "imageUrl", "price", "quantity" } ] }`.
+
+`GET /api/products/:id` возвращает один товар в `data`. Некорректный id даёт 400, отсутствующий товар — 404.
