@@ -1,0 +1,24 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    ports:
+      - '3001:3001'
+    environment:
+      PORT: 3001
+      DB_CONNECTION_STRING: mongodb://mongo:27017/shop
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
