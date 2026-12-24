@@ -61,10 +61,10 @@ async function seed() {
 		categoryIds[name] = category.id;
 	}
 
-	for (const product of products) {
-		const existingProduct = await Product.findOne({ title: product.title });
+	const productCount = await Product.countDocuments();
 
-		if (!existingProduct) {
+	if (productCount === 0) {
+		for (const product of products) {
 			await Product.create({
 				title: product.title,
 				image: product.image,
@@ -72,12 +72,6 @@ async function seed() {
 				quantity: product.quantity,
 				category: categoryIds[product.category],
 			});
-			continue;
-		}
-
-		if (!existingProduct.category) {
-			existingProduct.category = categoryIds[product.category];
-			await existingProduct.save();
 		}
 	}
 

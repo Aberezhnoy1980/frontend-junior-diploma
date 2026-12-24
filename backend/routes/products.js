@@ -2,6 +2,10 @@ const express = require('express');
 const Product = require('../models/Product');
 const mapProduct = require('../helpers/mapProduct');
 const escapeRegex = require('../helpers/escapeRegex');
+const readProductPayload = require('../helpers/readProductPayload');
+const authenticated = require('../middlewares/authenticated');
+const hasRole = require('../middlewares/hasRole');
+const ROLES = require('../constants/roles');
 
 const router = express.Router();
 const MAX_SEARCH_LENGTH = 50;
@@ -49,6 +53,78 @@ router.get('/', async (req, res) => {
 		res.send({ error: null, data: products.map(mapProduct) });
 	} catch {
 		res.status(500).send({ error: 'Не удалось получить товары' });
+	}
+});
+
+router.post('/', authenticated, hasRole([ROLES.ADMIN]), async (req, res) => {
+	try {
+		const { error, payload } = await readProductPayload(req.body);
+
+		if (error) {
+			res.status(400).send({ error });
+			return;
+		}
+
+		const product = await Product.create(payload);
+		await product.populate('category');
+
+		res.send({ error: null, data: mapProduct(product) });
+	} catch {
+		res.status(500).send({ error: 'Не удалось создать товар' });
+	}
+});
+
+router.patch('/:id', authenticated, hasRole([ROLES.ADMIN]), async (req, res) => {
+	const { id } = req.params;
+
+	if (!/^[a-fA-F0-9]{24}$/.test(id)) {
+		res.status(400).send({ error: 'Некорректный идентификатор товара' });
+		return;
+	}
+
+	try {
+		const { error, payload } = await readProductPayload(req.body, { partial: true });
+
+		if (error) {
+			res.status(400).send({ error });
+			return;
+		}
+
+		const product = await Product.findByIdAndUpdate(id, payload, {
+			returnDocument: 'after',
+			runValidators: true,
+		}).populate('category');
+
+		if (!product) {
+			res.status(404).send({ error: 'Товар не найден' });
+			return;
+		}
+
+		res.send({ error: null, data: mapProduct(product) });
+	} catch {
+		res.status(500).send({ error: 'Не удалось обновить товар' });
+	}
+});
+
+router.delete('/:id', authenticated, hasRole([ROLES.ADMIN]), async (req, res) => {
+	const { id } = req.params;
+
+	if (!/^[a-fA-F0-9]{24}$/.test(id)) {
+		res.status(400).send({ error: 'Некорректный идентификатор товара' });
+		return;
+	}
+
+	try {
+		const product = await Product.findByIdAndDelete(id);
+
+		if (!product) {
+			res.status(404).send({ error: 'Товар не найден' });
+			return;
+		}
+
+		res.send({ error: null });
+	} catch {
+		res.status(500).send({ error: 'Не удалось удалить товар' });
 	}
 });
 

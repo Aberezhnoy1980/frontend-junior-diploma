@@ -4,8 +4,9 @@
   "private": true,
   "main": "app.js",
   "scripts": {
-    "start": "node seed.js && node app.js",
-    "dev": "node seed.js && nodemon app.js",
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed.js",
     "lint": "eslint ."
   },
   "dependencies": {

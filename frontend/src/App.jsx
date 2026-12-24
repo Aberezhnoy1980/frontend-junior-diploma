@@ -7,9 +7,11 @@ import { NotFound } from './pages/not-found/not-found.jsx';
 import { Login } from './pages/login/login.jsx';
 import { Register } from './pages/register/register.jsx';
 import { Cart } from './pages/cart/cart.jsx';
+import { Admin } from './pages/admin/admin.jsx';
 import { PrivateRoute } from './components/private-route/private-route.jsx';
 import { loadSession, logout } from './actions/session.js';
 import { useCart } from './context/use-cart.js';
+import { ADMIN } from './constants/roles.js';
 
 const ProductRoute = () => {
 	const { id } = useParams();
@@ -53,6 +55,7 @@ export const App = () => {
 						(user ? (
 							<>
 								<Link to="/cart">Корзина</Link>
+								{user.roleId === ADMIN && <Link to="/admin">Админка</Link>}
 								<span>{user.login}</span>
 								<button type="button" onClick={onLogout}>
 									Выйти
@@ -75,6 +78,14 @@ export const App = () => {
 						element={
 							<PrivateRoute>
 								<Cart />
+							</PrivateRoute>
+						}
+					/>
+					<Route
+						path="/admin"
+						element={
+							<PrivateRoute roleId={ADMIN}>
+								<Admin />
 							</PrivateRoute>
 						}
 					/>
