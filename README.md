@@ -1,5 +1,13 @@
 # Витрина
 
+[![CI](https://github.com/Aberezhnoy1980/frontend-junior-diploma/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aberezhnoy1980/frontend-junior-diploma/actions/workflows/ci.yml)
+[![React](https://img.shields.io/badge/React-087EA4?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-417E38?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-3F3F3F?logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-00684A?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-1269D3?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+
 Дипломный проект курса «Джуниор Frontend-разработчик». SPA интернет-магазина: React и Express, данные в MongoDB.
 
 Сейчас работают каталог с поиском, категориями и сортировкой, карточка товара, корзина, регистрация, вход и админ-панель товаров. Сессия хранится в `httpOnly`-cookie с JWT. Корзина доступна после входа. Админка доступна только администратору.
@@ -108,14 +116,21 @@ npm run build
 
 | Переменная | Назначение |
 |---|---|
-| `PORT` | Порт Express |
+| `PORT` | Порт Express внутри контейнера |
+| `APP_PUBLISH_PORT` | Порт на хосте, только `127.0.0.1`. По умолчанию `3001` |
 | `DB_CONNECTION_STRING` | Строка подключения MongoDB |
 | `JWT_SECRET` | Секрет подписи JWT, обязателен и не должен быть пустым |
 | `COOKIE_SECURE` | `true` только для публичного HTTPS |
 | `ADMIN_LOGIN` | Логин администратора для `npm run seed` |
 | `ADMIN_PASSWORD` | Пароль администратора; без него `npm run seed` администратора не создаёт |
 
-В Compose приложение подключается к MongoDB по имени сервиса `mongo`, не через `127.0.0.1`. Порт базы на хост не публикуется: MongoDB доступна только внутри сети Compose.
+В Compose приложение подключается к MongoDB по имени сервиса `mongo`. База доступна внутри сети Compose, а порт приложения на хосте привязан к `127.0.0.1`.
+
+## Деплой
+
+Демонстрационный стенд доступен по адресу [vitrina.siteappika.ru](https://vitrina.siteappika.ru/). Стенд размещён на VPS Timeweb Cloud с Ubuntu 26.04 LTS. Приложение и MongoDB запускаются через Docker Compose.
+
+Caddy обслуживает HTTPS и проксирует запросы к Express на `127.0.0.1:3001`. Express отдаёт собранный Frontend и `/api`. В серверном `.env` задано `COOKIE_SECURE=true`.
 
 ## Проверки
 
