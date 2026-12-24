@@ -2,7 +2,7 @@
 
 Дипломный проект курса «Джуниор Frontend-разработчик». SPA интернет-магазина: React и Express, данные в MongoDB.
 
-Сейчас работают каталог, карточка товара, регистрация и вход. Сессия хранится в `httpOnly`-cookie с JWT.
+Сейчас работают каталог с поиском, категориями и сортировкой, карточка товара, регистрация и вход. Сессия хранится в `httpOnly`-cookie с JWT.
 
 ## Стек
 
@@ -88,7 +88,9 @@ cd frontend && npm run lint && npm run build
 
 ## API
 
-`GET /api/products` возвращает `{ "error": null, "data": [ { "id", "title", "imageUrl", "price", "quantity" } ] }`.
+`GET /api/products` возвращает `{ "error": null, "data": [ { "id", "title", "imageUrl", "price", "quantity", "category" } ] }`. Query: `search`, `category`, `sort=price_asc|price_desc`. Поиск — буквальная подстрока названия.
+
+`GET /api/categories` возвращает список категорий.
 
 `GET /api/products/:id` возвращает один товар в `data`. Некорректный id даёт 400, отсутствующий товар — 404.
 

@@ -1,12 +1,50 @@
 const express = require('express');
 const Product = require('../models/Product');
 const mapProduct = require('../helpers/mapProduct');
+const escapeRegex = require('../helpers/escapeRegex');
 
 const router = express.Router();
+const MAX_SEARCH_LENGTH = 50;
 
 router.get('/', async (req, res) => {
+	const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
+	const category = typeof req.query.category === 'string' ? req.query.category : '';
+	const sort = typeof req.query.sort === 'string' ? req.query.sort : '';
+
+	if (search.length > MAX_SEARCH_LENGTH) {
+		res.status(400).send({ error: 'Поисковый запрос слишком длинный' });
+		return;
+	}
+
+	if (category && !/^[a-fA-F0-9]{24}$/.test(category)) {
+		res.status(400).send({ error: 'Некорректный идентификатор категории' });
+		return;
+	}
+
+	if (sort && sort !== 'price_asc' && sort !== 'price_desc') {
+		res.status(400).send({ error: 'Некорректная сортировка' });
+		return;
+	}
+
+	const filter = {};
+
+	if (search) {
+		filter.title = { $regex: escapeRegex(search), $options: 'i' };
+	}
+
+	if (category) {
+		filter.category = category;
+	}
+
+	const sortOption =
+		sort === 'price_asc'
+			? { price: 1 }
+			: sort === 'price_desc'
+				? { price: -1 }
+				: { title: 1 };
+
 	try {
-		const products = await Product.find().sort({ title: 1 });
+		const products = await Product.find(filter).populate('category').sort(sortOption);
 
 		res.send({ error: null, data: products.map(mapProduct) });
 	} catch {
@@ -23,7 +61,7 @@ router.get('/:id', async (req, res) => {
 	}
 
 	try {
-		const product = await Product.findById(id);
+		const product = await Product.findById(id).populate('category');
 
 		if (!product) {
 			res.status(404).send({ error: 'Товар не найден' });

@@ -68,6 +68,32 @@ body {
 	padding: 24px 32px 40px;
 }
 
+.catalog-search,
+.catalog-toolbar,
+.catalog-categories {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.catalog-search,
+.catalog-toolbar {
+	margin-bottom: 16px;
+}
+
+.catalog-search input,
+.catalog-search button,
+.catalog-toolbar button,
+.catalog-toolbar select {
+	padding: 8px;
+	font: inherit;
+}
+
+.catalog-toolbar button.is-active {
+	font-weight: 700;
+}
+
 .product-list {
 	display: flex;
 	flex-wrap: wrap;

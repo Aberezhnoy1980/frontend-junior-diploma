@@ -42,6 +42,11 @@ const ProductSchema = mongoose.Schema(
 				message: 'Quantity should be an integer',
 			},
 		},
+		category: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: 'Category',
+			required: true,
+		},
 	},
 	{ timestamps: true },
 );

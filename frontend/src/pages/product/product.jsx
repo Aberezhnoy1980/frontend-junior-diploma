@@ -61,6 +61,7 @@ export const Product = () => {
 				<h2>{product.title}</h2>
 				<p>Цена: {product.price} ₽</p>
 				<p>В наличии: {product.quantity}</p>
+				{product.category && <p>Категория: {product.category.name}</p>}
 				<Link to="/">Вернуться в каталог</Link>
 			</div>
 		</section>

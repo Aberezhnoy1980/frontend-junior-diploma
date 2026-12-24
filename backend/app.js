@@ -6,6 +6,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const productsRouter = require('./routes/products');
+const categoriesRouter = require('./routes/categories');
 const authRouter = require('./routes/auth');
 
 const port = process.env.PORT || 3001;
@@ -20,6 +21,7 @@ if (!process.env.JWT_SECRET) {
 app.use(express.json());
 app.use(cookieParser());
 app.use('/api/products', productsRouter);
+app.use('/api/categories', categoriesRouter);
 app.use('/api', authRouter);
 
 app.use('/api', (req, res) => {
