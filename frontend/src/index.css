@@ -17,8 +17,39 @@ body {
 }
 
 .header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 	padding: 24px 32px;
 	border-bottom: 1px solid #e2d8c8;
+}
+
+.nav {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+}
+
+.auth {
+	width: 280px;
+	margin: 40px auto;
+}
+
+.auth form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.auth input,
+.auth button,
+.nav button {
+	padding: 8px;
+	font: inherit;
+}
+
+.form-error {
+	color: #a33;
 }
 
 .header h1 {

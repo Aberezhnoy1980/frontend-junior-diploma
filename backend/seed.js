@@ -3,7 +3,11 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
 const Product = require('./models/Product');
+const User = require('./models/User');
+const roles = require('./constants/roles');
+const { isPasswordLengthValid } = require('./helpers/password');
 
 const products = [
 	{
@@ -47,6 +51,25 @@ async function seed() {
 			{ $setOnInsert: product },
 			{ upsert: true, runValidators: true },
 		);
+	}
+
+	const adminLogin = process.env.ADMIN_LOGIN;
+	const adminPassword = process.env.ADMIN_PASSWORD;
+
+	if (adminLogin && adminPassword) {
+		if (!isPasswordLengthValid(adminPassword)) {
+			throw new Error('ADMIN_PASSWORD must be 6-72 bytes');
+		}
+
+		const existingAdmin = await User.findOne({ login: adminLogin });
+
+		if (!existingAdmin) {
+			await User.create({
+				login: adminLogin,
+				password: await bcrypt.hash(adminPassword, 10),
+				role: roles.ADMIN,
+			});
+		}
 	}
 
 	await mongoose.disconnect();

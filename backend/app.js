@@ -4,14 +4,23 @@ require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 const express = require('express');
 const mongoose = require('mongoose');
+const cookieParser = require('cookie-parser');
 const productsRouter = require('./routes/products');
+const authRouter = require('./routes/auth');
 
 const port = process.env.PORT || 3001;
 const app = express();
 const frontendDist = path.join(__dirname, '../frontend/dist');
 
+if (!process.env.JWT_SECRET) {
+	console.error('JWT_SECRET is required');
+	process.exit(1);
+}
+
 app.use(express.json());
+app.use(cookieParser());
 app.use('/api/products', productsRouter);
+app.use('/api', authRouter);
 
 app.use('/api', (req, res) => {
 	res.status(404).send({ error: 'Метод API не найден' });

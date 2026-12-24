@@ -2,7 +2,7 @@
 
 Дипломный проект курса «Джуниор Frontend-разработчик». SPA интернет-магазина: React и Express, данные в MongoDB.
 
-Сейчас работают каталог и карточка товара: список загружается с `GET /api/products`, один товар — с `GET /api/products/:id`.
+Сейчас работают каталог, карточка товара, регистрация и вход. Сессия хранится в `httpOnly`-cookie с JWT.
 
 ## Стек
 
@@ -17,7 +17,10 @@
 
 Из корня проекта:
 
+Скопируйте `.env.example` в `.env` и задайте `JWT_SECRET` и пароль администратора.
+
 ```bash
+cp .env.example .env
 docker compose up --build
 ```
 
@@ -69,6 +72,10 @@ npm run build
 |---|---|
 | `PORT` | Порт Express |
 | `DB_CONNECTION_STRING` | Строка подключения MongoDB |
+| `JWT_SECRET` | Секрет подписи JWT, обязателен и не должен быть пустым |
+| `COOKIE_SECURE` | `true` только для публичного HTTPS |
+| `ADMIN_LOGIN` | Логин администратора для сида |
+| `ADMIN_PASSWORD` | Пароль администратора; без него администратор не создаётся |
 
 В Compose приложение подключается к MongoDB по имени сервиса `mongo`, не через `127.0.0.1`. Порт базы на хост не публикуется: MongoDB доступна только внутри сети Compose.
 
@@ -84,3 +91,5 @@ cd frontend && npm run lint && npm run build
 `GET /api/products` возвращает `{ "error": null, "data": [ { "id", "title", "imageUrl", "price", "quantity" } ] }`.
 
 `GET /api/products/:id` возвращает один товар в `data`. Некорректный id даёт 400, отсутствующий товар — 404.
+
+`POST /api/register` и `POST /api/login` ставят cookie и возвращают пользователя в `data`. `GET /api/me` возвращает текущего пользователя или 401. `POST /api/logout` очищает cookie.
