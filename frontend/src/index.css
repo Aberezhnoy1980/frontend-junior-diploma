@@ -140,6 +140,56 @@ body {
 	margin-top: 0;
 }
 
+.product button,
+.cart button {
+	padding: 8px;
+	font: inherit;
+}
+
+.cart {
+	padding: 24px 32px 40px;
+}
+
+.cart-layout {
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.cart-list {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.cart-item {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	padding: 12px;
+	border: 1px solid #e2d8c8;
+}
+
+.cart-item img {
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	background: #f4f1ea;
+}
+
+.cart-count {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.cart-total {
+	width: 180px;
+	padding: 12px;
+	border: 1px solid #e2d8c8;
+}
+
 .loader,
 .message {
 	padding: 40px 0;

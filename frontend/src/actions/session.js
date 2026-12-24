@@ -48,10 +48,12 @@ export const logout = () => async (dispatch) => {
 		await request('/api/logout', 'POST');
 		sessionEpoch += 1;
 		dispatch({ type: 'SET_USER', payload: null });
+		return true;
 	} catch (error) {
 		dispatch({
 			type: 'LOGOUT_ERROR',
 			payload: error.message,
 		});
+		return false;
 	}
 };

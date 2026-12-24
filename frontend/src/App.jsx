@@ -6,7 +6,10 @@ import { Product } from './pages/product/product.jsx';
 import { NotFound } from './pages/not-found/not-found.jsx';
 import { Login } from './pages/login/login.jsx';
 import { Register } from './pages/register/register.jsx';
+import { Cart } from './pages/cart/cart.jsx';
+import { PrivateRoute } from './components/private-route/private-route.jsx';
 import { loadSession, logout } from './actions/session.js';
+import { useCart } from './context/use-cart.js';
 
 const ProductRoute = () => {
 	const { id } = useParams();
@@ -19,13 +22,18 @@ export const App = () => {
 	const user = useSelector((state) => state.current);
 	const sessionError = useSelector((state) => state.error);
 	const isSessionLoading = useSelector((state) => state.isLoading);
+	const { clearCart } = useCart();
 
 	useEffect(() => {
 		dispatch(loadSession());
 	}, [dispatch]);
 
-	const onLogout = () => {
-		dispatch(logout());
+	const onLogout = async () => {
+		const isLoggedOut = await dispatch(logout());
+
+		if (isLoggedOut) {
+			clearCart();
+		}
 	};
 
 	return (
@@ -44,6 +52,7 @@ export const App = () => {
 					{!isSessionLoading &&
 						(user ? (
 							<>
+								<Link to="/cart">Корзина</Link>
 								<span>{user.login}</span>
 								<button type="button" onClick={onLogout}>
 									Выйти
@@ -61,6 +70,14 @@ export const App = () => {
 				<Routes>
 					<Route path="/" element={<Catalog />} />
 					<Route path="/products/:id" element={<ProductRoute />} />
+					<Route
+						path="/cart"
+						element={
+							<PrivateRoute>
+								<Cart />
+							</PrivateRoute>
+						}
+					/>
 					<Route path="/login" element={<Login />} />
 					<Route path="/register" element={<Register />} />
 					<Route path="*" element={<NotFound />} />

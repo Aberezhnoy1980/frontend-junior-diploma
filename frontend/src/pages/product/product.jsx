@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { Loader } from '../../components/loader/loader.jsx';
+import { useCart } from '../../context/use-cart.js';
 
 const PRODUCT_ID_PATTERN = /^[a-fA-F0-9]{24}$/;
 
@@ -10,6 +12,9 @@ export const Product = () => {
 	const [product, setProduct] = useState(null);
 	const [isLoading, setIsLoading] = useState(isValidId);
 	const [error, setError] = useState(isValidId ? '' : 'Некорректный идентификатор товара');
+	const user = useSelector((state) => state.current);
+	const isSessionLoading = useSelector((state) => state.isLoading);
+	const { addItem } = useCart();
 
 	useEffect(() => {
 		if (!isValidId) {
@@ -62,6 +67,18 @@ export const Product = () => {
 				<p>Цена: {product.price} ₽</p>
 				<p>В наличии: {product.quantity}</p>
 				{product.category && <p>Категория: {product.category.name}</p>}
+				{!isSessionLoading &&
+					(user ? (
+						<button
+							type="button"
+							disabled={product.quantity < 1}
+							onClick={() => addItem(product)}
+						>
+							В корзину
+						</button>
+					) : (
+						<Link to="/login">Войдите, чтобы добавить в корзину</Link>
+					))}
 				<Link to="/">Вернуться в каталог</Link>
 			</div>
 		</section>
