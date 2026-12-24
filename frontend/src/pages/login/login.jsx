@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../../actions/session.js';
+import { Input } from '../../components/input/input.jsx';
 import { Loader } from '../../components/loader/loader.jsx';
 
 export const Login = () => {
@@ -27,6 +28,11 @@ export const Login = () => {
 
 	const onSubmit = async (event) => {
 		event.preventDefault();
+
+		if (isSubmitting) {
+			return;
+		}
+
 		setIsSubmitting(true);
 		setError('');
 
@@ -44,21 +50,23 @@ export const Login = () => {
 		<section className="auth">
 			<h2>Вход</h2>
 			<form onSubmit={onSubmit}>
-				<input
+				<Input
 					name="login"
 					placeholder="Логин"
 					value={form.login}
 					onChange={onChange}
+					disabled={isSubmitting}
 				/>
-				<input
+				<Input
 					name="password"
 					type="password"
 					placeholder="Пароль"
 					value={form.password}
 					onChange={onChange}
+					disabled={isSubmitting}
 				/>
 				<button type="submit" disabled={isSubmitting}>
-					Войти
+					{isSubmitting ? 'Входим…' : 'Войти'}
 				</button>
 			</form>
 			{error && <p className="form-error">{error}</p>}

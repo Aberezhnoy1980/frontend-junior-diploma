@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { request } from '../../api/request.js';
+import { Input } from '../../components/input/input.jsx';
 import { Loader } from '../../components/loader/loader.jsx';
 
 const emptyForm = {
@@ -162,13 +163,19 @@ export const Admin = () => {
 		<section className="admin">
 			<form className="admin-form" onSubmit={onSubmit}>
 				<h2>{editingId ? 'Редактирование товара' : 'Новый товар'}</h2>
-				<input
+				<Input
 					name="title"
 					placeholder="Название"
 					value={form.title}
 					onChange={onChange}
+					disabled={isBusy}
 				/>
-				<select name="categoryId" value={form.categoryId} onChange={onChange}>
+				<select
+					name="categoryId"
+					value={form.categoryId}
+					onChange={onChange}
+					disabled={isBusy}
+				>
 					<option value="">Категория</option>
 					{categories.map(({ id, name }) => (
 						<option key={id} value={id}>
@@ -176,18 +183,26 @@ export const Admin = () => {
 						</option>
 					))}
 				</select>
-				<input name="price" placeholder="Цена" value={form.price} onChange={onChange} />
-				<input
+				<Input
+					name="price"
+					placeholder="Цена"
+					value={form.price}
+					onChange={onChange}
+					disabled={isBusy}
+				/>
+				<Input
 					name="quantity"
 					placeholder="Количество"
 					value={form.quantity}
 					onChange={onChange}
+					disabled={isBusy}
 				/>
-				<input
+				<Input
 					name="imageUrl"
 					placeholder="URL фото"
 					value={form.imageUrl}
 					onChange={onChange}
+					disabled={isBusy}
 				/>
 				<button type="submit" disabled={isBusy}>
 					{isSubmitting ? 'Сохранение…' : editingId ? 'Сохранить' : 'Добавить'}

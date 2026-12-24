@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { register } from '../../actions/session.js';
+import { Input } from '../../components/input/input.jsx';
 import { Loader } from '../../components/loader/loader.jsx';
 
 export const Register = () => {
@@ -28,6 +29,10 @@ export const Register = () => {
 	const onSubmit = async (event) => {
 		event.preventDefault();
 
+		if (isSubmitting) {
+			return;
+		}
+
 		if (form.password !== form.passcheck) {
 			setError('Пароли не совпадают');
 			return;
@@ -50,28 +55,31 @@ export const Register = () => {
 		<section className="auth">
 			<h2>Регистрация</h2>
 			<form onSubmit={onSubmit}>
-				<input
+				<Input
 					name="login"
 					placeholder="Логин"
 					value={form.login}
 					onChange={onChange}
+					disabled={isSubmitting}
 				/>
-				<input
+				<Input
 					name="password"
 					type="password"
 					placeholder="Пароль"
 					value={form.password}
 					onChange={onChange}
+					disabled={isSubmitting}
 				/>
-				<input
+				<Input
 					name="passcheck"
 					type="password"
 					placeholder="Повтор пароля"
 					value={form.passcheck}
 					onChange={onChange}
+					disabled={isSubmitting}
 				/>
 				<button type="submit" disabled={isSubmitting}>
-					Зарегистрироваться
+					{isSubmitting ? 'Регистрируем…' : 'Зарегистрироваться'}
 				</button>
 			</form>
 			{error && <p className="form-error">{error}</p>}

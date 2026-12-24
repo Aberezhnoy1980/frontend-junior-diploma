@@ -11,6 +11,35 @@
 - База: MongoDB
 - Запуск: Docker Compose
 
+## Схемы
+
+Компоненты:
+
+```
+App
+├── Catalog
+├── Product
+├── Cart
+├── Admin ── Input
+├── Login ── Input
+├── Register ── Input
+├── PrivateRoute
+└── Loader
+```
+
+Архитектура:
+
+```
+React  →  REST API /api  →  Express  →  MongoDB
+```
+
+Зависимости:
+
+```
+frontend: react, react-dom, react-router-dom, redux, react-redux, redux-thunk
+backend:  express, mongoose, jsonwebtoken, bcrypt, cookie-parser, dotenv
+```
+
 ## Запуск через Docker Compose
 
 Нужны Docker и Docker Compose.
